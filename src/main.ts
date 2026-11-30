@@ -16,7 +16,7 @@ import type { Snapshot } from './diagnostics';
 const FIELD_W = 900;
 const FIELD_H = 520;
 const STAND = 56;                         // height of each spectator stand (above and below the pitch)
-const GAME_H = FIELD_H + STAND * 2;       // the canvas is taller than the pitch to fit the arena
+const GAME_H = FIELD_H + STAND * 2;       // the canvas is taller than the pitch to fit arena
 const TUNNEL_Y = -72;                     // players enter from here (above the top stand, off-screen)
 const HALF_SECONDS = 120;
 const EXTRA_TIME_SECONDS = 60;            // improved
