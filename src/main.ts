@@ -2475,35 +2475,6 @@ class RetroKickScene extends Phaser.Scene {
       this.skipPresentation();
     }
 
-    // a menu is open: only the menu reacts (the world stays frozen, apart from the crowd behind the start screen)
-    if (this.menu.isOpen()) {
-      this.handleMenuInput();
-      if (this.state === 'intro') { this.updateCrowd(dt); this.syncBallVisuals(); this.updateScoreboard(); }
-      this.hintText.setText('');
-      this.hintLast = '';
-      this.ctrlGfx.clear();
-      return;
-    }
-
-    if (J(this.keys.T)) this.cycleTactic('away');
-    if (J(this.keys.G)) this.cycleTactic('home');
-    const pressP = J(this.keys.P);
-    const pressEsc = J(this.keys.ESC);
-    if (this.ended) {
-      if (pressEsc) { this.quitToTitle(); return; }
-    } else if (pressP || pressEsc) {
-      this.openPause();
-      return;
-    }
-    if (J(this.keys.H)) { this.paused = true; this.openControls(() => this.resumeFromMenu()); return; }
-    if (this.paused) return;
-    this.updateGuides();
-
-    if (J(this.keys.ENTER)) {
-      if (this.ended) { this.resetMatch(false); return; }
-      this.skipPresentation();
-    }
-
     if (this.ended) {
       // full-time: the match is over but the arena keeps living (crowd, winners celebrating, referee)
       this.updateCrowd(dt);
