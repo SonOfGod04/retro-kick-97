@@ -143,7 +143,7 @@ export function sanitizeSettings(raw: unknown): MatchSettings {
 
 /**
  * URL options (handy for testing): ?team=3&opp=2&level=hard&half=60&extra=0&tactic=press&home=counter
- * team/opp = team index, half = seconds, tactic = CPU tactic, home = your tactic. Invalid values are ignored.
+ * team/opp = team index, half = seconds, tactic = CPU tactic, home = your tactic. Invalid values are ignored
  */
 export function settingsFromQuery(qs: URLSearchParams, base: MatchSettings): MatchSettings {
   const out: MatchSettings = { ...base };
