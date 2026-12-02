@@ -1938,7 +1938,7 @@ class RetroKickScene extends Phaser.Scene {
 
   // ═══════════════ OVERLAYS ═══════════════
 
-   private createOverlays(): void {
+  private createOverlays(): void {
     this.goalFlash = this.add
       .rectangle(FIELD_W / 2, CENTER_Y, FIELD_W, GAME_H, 0xffffff, 0)
       .setDepth(50).setAlpha(0);
