@@ -136,4 +136,69 @@ export class MenuUI {
 
   private build(): void {
     const s = this.screen!;
-    const sc =
+    const sc = this.scene;
+    const cx = this.cx;
+    const heights = s.items.map((it) => (it.kind === 'spacer' ? 12 : it.kind === 'info' ? 24 : 36));
+    const titleH = s.big ? 96 : 52;
+    const subH = s.subtitle ? 28 : 0;
+    const total = 28 + titleH + subH + heights.reduce((a, b) => a + b, 0) + (s.footer ? 44 : 18);
+    const top = this.cy - total / 2;
+    const add = <T extends Phaser.GameObjects.GameObject>(o: T): T => { this.objs.push(o); return o; };
+
+    // the backdrop swallows clicks so nothing underneath reacts
+    add(sc.add.rectangle(cx, this.cy, 3000, 3000, 0x000000, 0.72).setDepth(90).setInteractive());
+    add(sc.add.rectangle(cx, this.cy, this.width, total, 0x0b1b2b, 0.96).setStrokeStyle(3, 0xffd23f).setDepth(91));
+    add(sc.add.text(cx, top + 16, s.title, {
+      fontFamily: FONT, fontSize: s.big ? '56px' : '34px', color: '#ffd23f', stroke: '#000000', strokeThickness: s.big ? 7 : 5,
+    }).setOrigin(0.5, 0).setDepth(93));
+    if (s.subtitle) {
+      add(sc.add.text(cx, top + 16 + (s.big ? 68 : 42), s.subtitle, {
+        fontFamily: FONT, fontSize: '16px', color: '#cfd8e3', stroke: '#000000', strokeThickness: 3,
+      }).setOrigin(0.5, 0).setDepth(93));
+    }
+    this.hl = add(sc.add.rectangle(cx, top, this.width - 40, 32, 0xffd23f, 0.18).setStrokeStyle(2, 0xffd23f).setDepth(92).setVisible(false));
+
+    let y = top + 28 + titleH + subH;
+    s.items.forEach((it, idx) => {
+      const h = heights[idx];
+      const rowY = y + h / 2;
+      this.rowYs[idx] = rowY;
+      y += h;
+      if (it.kind === 'spacer') return;
+      const info = it.kind === 'info';
+      this.texts[idx] = add(sc.add.text(cx, rowY, it.label(), {
+        fontFamily: FONT, fontSize: info ? '17px' : '24px', color: it.color ?? (info ? '#dbe6f2' : '#ffffff'),
+        stroke: '#000000', strokeThickness: info ? 2 : 3, align: 'center',
+      }).setOrigin(0.5).setDepth(93));
+      if (it.swatch) {
+        const cols = it.swatch();
+        this.swatches[idx] = cols.map((c, k) =>
+          add(sc.add.rectangle(cx + this.width / 2 - 80 + k * 18, rowY, 14, 14, c).setStrokeStyle(1, 0xffffff, 0.7).setDepth(93)));
+      }
+      if (!info) {
+        const hit = add(sc.add.rectangle(cx, rowY, this.width - 30, h, 0xffffff, 0.001).setDepth(94).setInteractive({ useHandCursor: true }));
+        hit.on('pointerover', () => {
+          if (this.screen !== s) return;
+          this.sel = idx;
+          this.refresh();
+        });
+        hit.on('pointerdown', (p: Phaser.Input.Pointer) => {
+          if (this.screen !== s) return;
+          this.lastPointerAt = sc.time.now;
+          this.sel = idx;
+          if (it.kind === 'option') {
+            if (p.worldX < cx) this.left(); else this.right();     // click the left / right half to change a value
+          } else {
+            this.activate();
+          }
+        });
+      }
+    });
+    if (s.footer) {
+      add(sc.add.text(cx, top + total - 30, s.footer, {
+        fontFamily: FONT, fontSize: '14px', color: '#06d6a0', stroke: '#000000', strokeThickness: 3,
+      }).setOrigin(0.5, 0).setDepth(93));
+    }
+    this.refresh();
+  }
+}
