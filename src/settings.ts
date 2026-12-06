@@ -182,5 +182,5 @@ export function loadSettings(): MatchSettings {
 }
 
 export function saveSettings(s: MatchSettings): void {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (_e) { /* storage unavailable */ }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (_e) { /* storage available */ }
 }
